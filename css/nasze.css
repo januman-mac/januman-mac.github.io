@@ -204,3 +204,7 @@ video::cue{font-family:Arial,sans-serif;background:rgba(0,0,0,.62)}
 .rall .ph{height:auto}
 .rall img{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover}
 .rall figcaption{font:12px/1.4 Arial,sans-serif;color:#5c5647;margin-top:5px}
+
+/* 2.12 rano: twarze w kadrze nagłówkowym (głowy nie mogą wypadać za górną krawędź) */
+.leadfig .lead-photo{height:clamp(230px,33vw,470px);object-position:50% 27%}
+@media(max-width:760px){.leadfig .lead-photo{height:auto;aspect-ratio:4/3;object-position:50% 28%}}
