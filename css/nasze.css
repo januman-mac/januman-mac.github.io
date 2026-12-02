@@ -229,3 +229,6 @@ video::cue{font-family:Arial,sans-serif;background:rgba(0,0,0,.62)}
 .znakfilm .znakdzwieki{font:13px/1.45 Arial,sans-serif;margin:0}
 .znakfilm small{font:11px/1.35 Arial,sans-serif;color:#6b6555}
 #znak{max-width:min(720px,94vw)}
+
+/* 2.12: znak kampanii jako towarzysz kursora (z opóźnieniem w JS) */
+.ear{width:30px;height:43px;object-fit:contain;filter:drop-shadow(0 2px 3px #3127134d);transition:opacity .25s;will-change:transform}
