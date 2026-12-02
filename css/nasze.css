@@ -208,3 +208,24 @@ video::cue{font-family:Arial,sans-serif;background:rgba(0,0,0,.62)}
 /* 2.12 rano: twarze w kadrze nagłówkowym (głowy nie mogą wypadać za górną krawędź) */
 .leadfig .lead-photo{height:clamp(230px,33vw,470px);object-position:50% 27%}
 @media(max-width:760px){.leadfig .lead-photo{height:auto;aspect-ratio:4/3;object-position:50% 28%}}
+
+/* 2.12: ruchomy łan w prześwitach znaku (wideo między cieniem a złotem, ta sama maska otworów co w SVG) */
+.grainStage .fieldVideo{position:absolute;left:0;top:0;width:100%;height:100%;z-index:3;pointer-events:none;object-fit:cover;object-position:50% 50%;
+ background:transparent;display:none;visibility:hidden;
+ -webkit-mask-image:url(/grafika/maska-otwory.png);mask-image:url(/grafika/maska-otwory.png);
+ -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-origin:border-box;mask-origin:border-box;mask-mode:alpha}
+@supports (mask-image:none) or (-webkit-mask-image:none){.grainStage .fieldVideo{display:block}}
+.grainStage .fieldVideo.placed{visibility:visible}
+.grainStage .grainFace{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.fieldPause{position:absolute;top:10px;right:12px;z-index:3;width:32px;height:32px;border-radius:50%;border:1px solid #fff6;background:#2c2a1a8f;color:#fff;padding:0;display:grid;place-items:center;opacity:.72}
+.fieldPause:hover,.fieldPause:focus-visible{opacity:1}
+.fieldPause[hidden]{display:none}
+.fieldPause span{width:10px;height:12px;border-left:3px solid #fff;border-right:3px solid #fff}
+.fieldPause[aria-pressed="true"] span{width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #fff;margin-left:3px}
+/* 2.12: film o narodzinach znaku w oknie „Jak narodził się znak” */
+.znakfilm{margin:12px 0 14px}
+.znakfilm video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#1d1b12;border-radius:2px}
+.znakfilm figcaption{margin-top:8px;display:grid;gap:4px}
+.znakfilm .znakdzwieki{font:13px/1.45 Arial,sans-serif;margin:0}
+.znakfilm small{font:11px/1.35 Arial,sans-serif;color:#6b6555}
+#znak{max-width:min(720px,94vw)}

@@ -266,4 +266,6 @@ function renderKnowledge(path){
 }
 function filterAtlas(t){const n=plNorm(t);document.querySelectorAll('#related a').forEach(a=>{a.hidden=!plNorm(a.textContent).includes(n)})}
 
-document.addEventListener('click',e=>{if(e.target.closest?.('[data-znak]')){const d=document.getElementById('znak');if(d&&!d.open)d.showModal()}});
+// Film o narodzinach znaku (osobny materiał, nie mylić z »Od ziarna do chleba«): w oknie #znak, uruchamia go użytkownik.
+document.addEventListener('click',e=>{const z=e.target.closest?.('[data-znak]');if(!z)return;const d=document.getElementById('znak');if(d&&!d.open)d.showModal();if(z.dataset.znak==='film'){const v=document.getElementById('film-znak');if(v){v.muted=false;const p=v.play();if(p&&p.catch)p.catch(()=>{})}}});
+document.addEventListener('close',e=>{if(e.target.id==='znak')document.getElementById('film-znak')?.pause()},true);
