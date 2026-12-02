@@ -386,3 +386,6 @@ document.addEventListener('click',e=>{const a=e.target.closest?.('[data-home]');
 new ResizeObserver(()=>{if(!folio.hidden){sizePortal();schedule()}}).observe(portal);new ResizeObserver(()=>{if(!folio.hidden){sizePortal();schedule()}}).observe(first.querySelector('.homeInfo'));document.fonts.ready.then(()=>{if(!folio.hidden){sizePortal();schedule()}});
 desktopEnd.addEventListener('change',()=>{stopTravel();syncFinalPlacement();renderRoute()});
 startRouter();
+
+// bezpośredni link z oferty: /?logo otwiera okno „Jak narodziło się logo”
+if(new URLSearchParams(location.search).has('logo')){const go=()=>{const b=document.querySelector('[data-znak]');if(b)b.click();else setTimeout(go,300)};window.addEventListener('load',()=>setTimeout(go,700))}
