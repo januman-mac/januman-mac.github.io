@@ -209,19 +209,10 @@ video::cue{font-family:Arial,sans-serif;background:rgba(0,0,0,.62)}
 .leadfig .lead-photo{height:clamp(230px,33vw,470px);object-position:50% 27%}
 @media(max-width:760px){.leadfig .lead-photo{height:auto;aspect-ratio:4/3;object-position:50% 28%}}
 
-/* 2.12: ruchomy łan w prześwitach znaku (wideo między cieniem a złotem, ta sama maska otworów co w SVG) */
-.grainStage .fieldVideo{position:absolute;left:0;top:0;width:100%;height:100%;z-index:3;pointer-events:none;object-fit:cover;object-position:50% 50%;
- background:transparent;display:none;visibility:hidden;
- -webkit-mask-image:url(/grafika/maska-otwory.png);mask-image:url(/grafika/maska-otwory.png);
- -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-origin:border-box;mask-origin:border-box;mask-mode:alpha}
-@supports (mask-image:none) or (-webkit-mask-image:none){.grainStage .fieldVideo{display:block}}
-.grainStage .fieldVideo.placed{visibility:visible}
+/* 2.12 popołudnie: łan w prześwitach znaku = jedna nieruchoma fotografia (Pole-Piwnicki.jpg) pod maską SVG */
 .grainStage .grainFace{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
-.fieldPause{position:absolute;top:10px;right:12px;z-index:3;width:32px;height:32px;border-radius:50%;border:1px solid #fff6;background:#2c2a1a8f;color:#fff;padding:0;display:grid;place-items:center;opacity:.72}
-.fieldPause:hover,.fieldPause:focus-visible{opacity:1}
-.fieldPause[hidden]{display:none}
-.fieldPause span{width:10px;height:12px;border-left:3px solid #fff;border-right:3px solid #fff}
-.fieldPause[aria-pressed="true"] span{width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #fff;margin-left:3px}
+.fieldCredit a{color:inherit;text-decoration:none}
+.fieldCredit a:hover,.fieldCredit a:focus-visible{text-decoration:underline}
 /* 2.12: film o narodzinach znaku w oknie „Jak narodził się znak” */
 .znakfilm{margin:12px 0 14px}
 .znakfilm video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#1d1b12;border-radius:2px}
@@ -232,3 +223,97 @@ video::cue{font-family:Arial,sans-serif;background:rgba(0,0,0,.62)}
 
 /* 2.12: znak kampanii jako towarzysz kursora (z opóźnieniem w JS) */
 .ear{width:30px;height:43px;object-fit:contain;filter:drop-shadow(0 2px 3px #3127134d);transition:opacity .25s;will-change:transform}
+
+/* ==========================================================================
+   2.12 popołudnie — plansze rozdziałów w DWÓCH PASACH (Dlaczego? / Kto? / Co? / Jak?)
+   Pas 1: zdjęcie z podpisem + nagłówek, opis i linki. Pas 2: cytat Bełzy z autorem + opowieść.
+   Wiersze siatki mają wysokość z treści (minmax(auto,1fr) / auto), więc pas 2 zaczyna się zawsze pod
+   WYŻSZĄ kolumną pasa 1 — także po załadowaniu fontu i zawinięciu tekstu. Gdy treść nie mieści się
+   w oknie (niski ekran, powiększenie), plansza przewija się w pionie (app.js: najpierw treść, potem rozdział).
+   Ruch zdjęć odbywa się wewnątrz ramki obrazu; podpisy, linki, cytat i autor stoją w miejscu.
+   ========================================================================== */
+:root{--fund0:calc(58px + env(safe-area-inset-bottom,0px));--bar:38px}
+#credits{height:auto;min-height:var(--fund0)}
+#ribbon .canvas.essay{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);grid-template-rows:minmax(auto,1fr) auto;
+ column-gap:0;row-gap:clamp(26px,3.4svh,40px);align-items:center;align-content:stretch;height:calc(100% - var(--bar));
+ padding:clamp(14px,2.6svh,36px) 3.5cqw 12px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#ribbon .canvas.essay.who{grid-template-columns:minmax(0,52fr) minmax(0,48fr)}
+#ribbon .essay>.copy{grid-row:1;align-self:center;max-width:46ch;padding:0 6% 0 2%}
+#ribbon .essay>.copy>p:not(.chlabel){max-width:44ch}
+#ribbon .essay.who>.copy{padding:0 0 0 9%}
+#ribbon .essay>.pairing{grid-row:1;position:relative;height:auto;width:100%;align-self:center;box-sizing:border-box}
+#ribbon .essay .pairing .specimen{position:relative;inset:auto;margin:0;transform:none;width:100%}
+#ribbon .essay .pairing .printbody{animation:none}
+#ribbon .essay .pairing .crop{animation:none;max-height:none}
+#ribbon .essay .pairing .herofig .crop{aspect-ratio:1.55;height:auto;max-height:42svh}
+#ribbon .essay .pairing .herofig.filmfig .crop{aspect-ratio:16/9;max-height:none}
+#ribbon .essay .pairing .specimen figcaption{display:block;margin-top:8px;line-height:1.3}
+/* mała fotografia: nakłada się tylko na OBRAZ dużej; miejsce na nią rezerwuje padding pary (procent = szerokość) */
+#ribbon .essay .pairing .smallfig{position:absolute;width:30%;z-index:2;box-sizing:border-box;padding:3px 4px 2px}
+#ribbon .essay.why .pairing{padding-bottom:calc(4% + 14px)}
+#ribbon .essay.why .pairing .smallfig{right:3%;bottom:0;top:auto;left:auto}
+#ribbon .essay.who .pairing{padding-top:10%}
+#ribbon .essay.who .pairing .herofig{width:96%;margin-left:auto}
+#ribbon .essay.who .pairing .smallfig{left:0;top:0;bottom:auto;right:auto;width:33%}
+#ribbon .essay.how .pairing .herofig{width:100%}
+#ribbon .essay.how .pairing .smallfig{position:relative;width:26%;margin:8px 0 0 auto;right:auto;bottom:auto}
+#ribbon .essay .pairing .smallfig .crop{aspect-ratio:1.45;height:auto}
+/* miękki ruch zdjęć: przesunięcie i oddech tylko w obrębie ramki (obraz powiększony, ramka overflow:hidden) */
+#ribbon .essay .pairing .specimen img{transform:translate(var(--shift,0px),calc(var(--rise,0px) * .35)) scale(1.16)}
+#ribbon .essay .pairing .smallfig img{transform:translate(calc(var(--shift,0px) * .6),calc(var(--rise,0px) * .25)) scale(1.26);animation:oddech-w-ramce 11s ease-in-out infinite alternate}
+#ribbon .essay.who .pairing .smallfig img{animation-delay:-5s;animation-direction:alternate-reverse}
+#ribbon .essay.how .pairing .smallfig img{animation-delay:-3s}
+@keyframes oddech-w-ramce{from{translate:0 -5px}to{translate:0 5px}}
+#ribbon.still .essay .pairing .smallfig img,#ribbon.readingphoto .essay .pairing .smallfig img{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#ribbon .essay .pairing .smallfig img{animation:none}}
+/* pas 2: cytat z autorem po lewej, opowieść po prawej */
+#ribbon .essay>.tale.insetPoem{grid-row:2;grid-column:1/-1;position:relative;inset:auto;width:auto;height:auto;margin:0 .2cqw;
+ display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.12fr);column-gap:4%;row-gap:16px;align-items:center;align-content:start;
+ padding:16px 0 4px;overflow:visible;box-sizing:border-box}
+#ribbon .tale.insetPoem .quoteSide{row-gap:0}
+#ribbon .tale.insetPoem .verseLine{line-height:1.3;padding-bottom:.05em}
+#ribbon .tale.insetPoem .verseLine strong{line-height:1.22}
+#ribbon .tale.insetPoem cite{margin-top:12px}
+#ribbon .tale.insetPoem .today{display:block}
+/* Co? (galeria): ten sam podział — pas 1 wstęp + ściana zdjęć, pas 2 cytat i opowieść */
+#ribbon .canvas.exhibition{display:grid;grid-template-columns:auto auto;grid-template-rows:minmax(auto,1fr) auto;column-gap:3.4cqw;row-gap:clamp(24px,3.4svh,36px);
+ align-items:center;height:calc(100% - var(--bar));padding:0 4cqw 12px 3.8cqw;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#ribbon .exhibition>.exhibitIntro{grid-row:1;grid-column:1;padding:clamp(16px,3svh,30px) 0}
+#ribbon .exhibition>.contactsheet{grid-row:1;grid-column:2;align-self:stretch;height:auto;min-height:0}
+#ribbon .exhibition>.tale.insetPoem{grid-row:2;grid-column:1/-1;justify-self:start;position:relative;inset:auto;width:calc(var(--pw) - 7.4cqw);height:auto;
+ display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.12fr);column-gap:4%;row-gap:16px;align-items:center;padding:16px 0 4px;overflow:visible;box-sizing:border-box}
+@media(max-width:1000px){:root{--fund0:calc(58px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:760px){
+ :root{--fund0:calc(60px + env(safe-area-inset-bottom,0px));--bar:34px}
+ #ribbon .canvas.essay,#ribbon .canvas.essay.who{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:0;
+  padding:12px 13px 14px}
+ #ribbon .essay>.pairing{order:1;display:flex;flex-direction:row;align-items:flex-end;justify-content:space-between;gap:4%;padding:0;flex:none}
+ #ribbon .essay.who>.pairing{flex-direction:row-reverse}
+ #ribbon .essay>.copy,#ribbon .essay.who>.copy{order:2;padding:0;max-width:none;margin-top:18px}
+ #ribbon .essay>.tale.insetPoem{order:3;margin:22px 0 0;grid-template-columns:1fr;row-gap:14px;padding-top:14px}
+ #ribbon .essay .pairing .specimen,#ribbon .essay.who .pairing .herofig{position:relative;inset:auto;width:auto;margin:0}
+ #ribbon .essay .pairing .herofig{flex:0 0 63%}
+ #ribbon .essay .pairing .smallfig,#ribbon .essay.who .pairing .smallfig,#ribbon .essay.how .pairing .smallfig{display:block;position:relative;flex:0 0 30%;width:auto;margin:0;padding:0;inset:auto}
+ #ribbon .essay .pairing .herofig .crop{aspect-ratio:1.4;height:auto;max-height:none}
+ #ribbon .essay .pairing .herofig.filmfig .crop{aspect-ratio:16/9}
+ #ribbon .essay .pairing .specimen figcaption{display:block;font-size:11px;margin-top:6px}
+ #ribbon .essay .pairing .filmfig figcaption{white-space:normal;overflow:visible}
+ #ribbon .tale.insetPoem .today{font-size:13px;line-height:1.32}
+ #ribbon .canvas.exhibition{display:grid;grid-template-columns:max-content;grid-template-rows:auto minmax(260px,1fr) auto;row-gap:20px;column-gap:0;
+  padding:9px 15px 14px}
+ #ribbon .exhibition>.exhibitIntro{grid-row:1;grid-column:1;padding:0}
+ #ribbon .exhibition>.contactsheet{grid-row:2;grid-column:1}
+ #ribbon .exhibition>.tale.insetPoem{grid-row:3;grid-column:1;width:calc(var(--pw) - 30px);grid-template-columns:1fr;row-gap:14px;padding-top:14px}
+}
+/* Dołącz: tak jak pozostałe plansze kończy się nad paskiem sterowania (treść nie wjeżdża pod strzałki) */
+#ribbon .canvas.joinPanel{height:calc(100% - var(--bar))}
+#ribbon .joinPanel .afterInner{padding-bottom:24px}
+/* stopka przy węższym oknie (np. 1366 px przy powiększeniu 150%): krótsze oznaczenie, tekst w dwóch wierszach */
+@media(min-width:761px) and (max-width:1180px){
+ #credits p{max-width:none}#credits p br{display:none}
+ .dlong{display:none}.dshort{display:inline}
+}
+/* niskie okno (np. 1366 px przy powiększeniu 150%): opowieść nie może wchodzić pod stopkę — plansze przewijają się same */
+@media(max-height:530px){#folio{min-height:0}}
+/* mały telefon: hasło „Tu rośnie chleb.” mieści się w kadrze pola, nad opisem centrum wiedzy */
+@media(max-width:760px) and (max-height:640px){.fieldTitle{top:7%;font-size:clamp(34px,10.5vw,73px)}}
